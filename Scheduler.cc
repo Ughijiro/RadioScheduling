@@ -20,11 +20,9 @@ void Scheduler::initialize()
     NrUsers = par("gateSize").intValue();
     NrOfChannels = 10;//read from omnetpp.ini
 
-    for (int i = 0; i < NrUsers; i++) {
-        userWeights[i] = 1;
-    }
-
-    userWeights[2] = 2; // user 2 e mai smecher
+    userWeights[0] = 1;
+    userWeights[1] = 2;
+    userWeights[2] = 3;
 
     selfMsg = new cMessage("selfMsg");
     for(int i = 0; i < 10; i++){
@@ -80,7 +78,7 @@ void Scheduler::handleMessage(cMessage *msg)
                 realWeights[i] = userWeights[i];
 
                 if (realAvailable[i] && lag[i] > 0) {
-                    realWeights[i]++;
+                    realWeights[i]+=3;
                 }
             }
 
@@ -96,6 +94,7 @@ void Scheduler::handleMessage(cMessage *msg)
                    << " Ideal: " << idealBlocks[i]
                    << " Real: " << NrBlocks[i]
                    << " LAG: " << lag[i]
+                   << " Queue: " << q[i]
                    << endl;
             }
 

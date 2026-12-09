@@ -25,11 +25,14 @@ using namespace omnetpp;
  */
 class Sink : public cSimpleModule
 {
-private:
-  //  simsignal_t lifetimeSignal;
-  protected:
-    virtual void initialize();
-    virtual void handleMessage(cMessage *msg);
+    private:
+        //  simsignal_t lifetimeSignal;
+        simtime_t totalDelay[10];
+        int packetCount[10];
+    protected:
+        virtual void initialize();
+        virtual void handleMessage(cMessage *msg);
+        virtual void finish();
 };
 
 #endif
