@@ -5,26 +5,35 @@
 
 using namespace omnetpp;
 
-/**
- * TODO - Generated class
- */
 class Scheduler : public cSimpleModule
 {
 public:
     Scheduler();
     ~Scheduler();
+
 private:
-    cMessage *selfMsg;
-    int NrUsers;
-    int NrOfChannels;
+    cMessage *schedulingEvent;
+
+    int nrUsers;
+    int nrChannels;
+
     int userWeights[10];
-    int q[10];// queues' lengths. NrUsers schould be <= 10 !!!
-    int NrBlocks[10];
+    int queueLengths[10];
+    int realBlocks[10];
     int idealBlocks[10];
     int lag[10];
-  protected:
-    virtual void initialize();
-    virtual void handleMessage(cMessage *msg);
+
+    int badUser;
+    simtime_t t0;
+    simtime_t t1;
+    int recoveryBoost;
+
+    cOutVector lagVector[3];
+    cOutVector weightVector[3];
+
+protected:
+    void initialize() override;
+    void handleMessage(cMessage *msg) override;
     void calculateWRR(int blocks[], const bool canReceive[], const int weights[]);
 };
 

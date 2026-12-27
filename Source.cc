@@ -62,16 +62,3 @@ void Source::handleMessage(cMessage *msg)
 
     //scheduleAt(simTime()+par("sendIaTime").doubleValue(), sendMessageEvent);
 }
-
-
-/*
-void Source::initialize()
-{
-    // TODO - Generated method body
-}
-
-void Source::handleMessage(cMessage *msg)
-{
-    // TODO - Generated method body
-}
-*/

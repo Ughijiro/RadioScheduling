@@ -3,11 +3,6 @@ import Source;
 
 module User
 {
-    parameters:
-    	//@display("i=block/user");
-
-   // @display("bgb=90,160");
-
     gates:
         output txPackets;
         output txInfo;
@@ -15,13 +10,11 @@ module User
 
     submodules:
         generator: Source;
-
-        myqq: MyQ;
+        queue: MyQ;
 
     connections:
-        rxScheduling --> myqq.rxScheduling;
-        generator.txPackets --> myqq.rxPackets;
-        myqq.txPackets --> txPackets;
-        myqq.txInfo --> txInfo;
-
+        rxScheduling --> queue.rxScheduling;
+        generator.txPackets --> queue.rxPackets;
+        queue.txPackets --> txPackets;
+        queue.txInfo --> txInfo;
 }

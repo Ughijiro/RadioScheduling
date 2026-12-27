@@ -17,3 +17,8 @@ results/
 *.log
 *.tmp
 *~
+
+Makefile.*
+out/
+results/
+.qtenvrc

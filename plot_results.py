@@ -1,35 +1,38 @@
+import pandas as pd
 import matplotlib.pyplot as plt
 
-loads = [30, 50, 70, 90, 95]
+file_path = "results/results_80.csv"
+nr_users = 3
+network_load = 80
+simulation_time = 1000
+t0 = 20
+t1 = 25
 
-delay = [[], [], []]
+df = pd.read_csv(file_path)
+df = df[df["type"] == "vector"]
 
-for load in loads:
-    filename = f"results/Load{load}-#0.sca"
 
-    with open(filename, "r") as file:
-        for line in file:
-            if line.startswith("scalar"):
-                parts = line.split()
+def plot_results(vector_name, ylabel):
+    plt.figure()
 
-                for i in range(3):
-                    if parts[2] == f"AverageDelay_User{i}":
-                        delay[i].append(float(parts[3]))
+    for i in range(nr_users):
+        row = df[df["name"] == f"{vector_name}_{i}"].iloc[0]
 
-for i in range(3):
-    print(f"User {i}: {delay[i]}")
+        time = [float(t) * 1000 for t in row["vectime"].split()]
+        values = [float(v) for v in row["vecvalue"].split()]
 
-for i in range(3):
-    plt.plot(loads, delay[i], marker="o", label=f"User {i}")
+        plt.plot(time, values, label=f"User {i}")
 
-plt.xlabel("Network Load (%)")
-plt.ylabel("Average Delay (ms)")
-plt.title("Average Delay vs Network Load")
+    plt.axvspan(t0, t1, color="red", alpha=0.1)
+    plt.xlabel("Time (ms)")
+    plt.ylabel(ylabel)
+    plt.title(f"{vector_name} vs Time - Network Load {network_load}%")
+    plt.xlim(0, simulation_time)
+    plt.legend()
+    plt.grid()
 
-plt.xticks(loads)
-plt.legend()
-plt.grid(True)
-plt.tight_layout()
 
-plt.savefig("average_delay.png")
+plot_results("LAG", "LAG (blocks)")
+plot_results("Weight", "Weight")
+
 plt.show()
